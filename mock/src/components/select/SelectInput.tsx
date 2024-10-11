@@ -38,7 +38,7 @@ export function SelectInput({
   };
 
   return (
-    <div className="dropdown-container">
+    <div className="select-input">
       <select
         className="dropdown"
         name="dropdown"
@@ -47,13 +47,15 @@ export function SelectInput({
         value={selectedOption}
         onChange={handleChange}
       >
-        {Object.keys(datasets).map((datasetName) => (
+        {datasetKeys.map((datasetName) => (
           <option key={datasetName} value={datasetName}>
             {datasetName}
           </option>
         ))}
       </select>
-      <button onClick={handleSubmit}>Load</button>
+      <button className="submit-button" onClick={handleSubmit}>
+        Submit
+      </button>
     </div>
   );
 }
