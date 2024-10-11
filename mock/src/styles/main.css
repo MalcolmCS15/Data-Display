@@ -1,0 +1,75 @@
+/* CSS for Main Select interface */
+
+.select {
+  position: relative;
+  min-height: 95vh;
+}
+
+.select-history {
+  height: 100vh;
+  margin: auto;
+  display: block;
+  overflow: scroll;
+}
+
+.dropdown {
+  width: 10vw;
+  margin: 100px;
+  cursor: pointer;
+}
+
+.dropdown > option {
+  text-align: left;
+}
+
+button { 
+  margin: auto;
+  display: block;
+  color: red;
+  background-color: white;
+  animation: 3s linear 1s infinite running slidein;
+}
+
+.select-history table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-x: auto;
+}
+
+.select-history th,
+.select-history td {
+  border: 1px solid red;
+  padding: 8px;
+  text-align: left;
+}
+
+.select-history tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0);
+}
+
+.select-history tr:hover {
+  background-color: #c21b1b36;
+}
+
+/* Responsive design */
+@media screen and (max-width: 480px) {
+  /* Styles for mobile devices */
+  .dropdown {
+    width: 80%;
+  }
+
+  .select-history table {
+    font-size: 12px;
+  }
+}
+
+@media screen and (min-width: 481px) {
+  /* Styles for desktop */
+  .dropdown {
+    width: 20%;
+  }
+
+  .select-history table {
+    font-size: 16px;
+  }
+}
