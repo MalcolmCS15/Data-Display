@@ -28,7 +28,7 @@ export function LoadData({ data }: LoadDataProps) {
   const rows = data.slice(1);
 
   return (
-    <div className="load-data" aria-label="load-data">
+    <div className="load-data" aria-label="load data">
       <table>
         <thead>
           <tr>

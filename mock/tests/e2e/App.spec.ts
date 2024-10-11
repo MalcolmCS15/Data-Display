@@ -66,7 +66,7 @@ test("test things show up upon login", async ({ page }) => {
 test("test dataset one", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByRole("button", { name: "Load" }).click();
-  await expect(page.getByLabel("select history")).toBeVisible();
+  await expect(page.getByLabel("load data")).toBeVisible();
   await expect(page.locator("thead")).toContainText("Property ID");
   await page.getByRole("cell", { name: "Address" }).click();
   await expect(page.locator("tbody")).toContainText("1");
@@ -77,7 +77,7 @@ test("test datset two", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByLabel("dropdown").selectOption("Dataset 2");
   await page.getByRole("button", { name: "Load" }).click();
-  await expect(page.getByLabel("select history")).toBeVisible();
+  await expect(page.getByLabel("load data")).toBeVisible();
   await expect(page.locator("thead")).toContainText("Property ID");
   await expect(page.locator("tbody")).toContainText("3");
   await expect(page.locator("tbody")).toContainText("4");
@@ -89,7 +89,7 @@ test("test dataset 3", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByLabel("dropdown").selectOption("Dataset 3");
   await page.getByRole("button", { name: "Load" }).click();
-  await expect(page.getByLabel("select history")).toBeVisible();
+  await expect(page.getByLabel("load data")).toBeVisible();
   await expect(page.getByRole("cell", { name: "Property ID" })).toBeVisible();
   await expect(page.locator("tbody")).toContainText("7");
   await expect(page.locator("tbody")).toContainText("8");
@@ -107,7 +107,7 @@ test("test dataset 4", async ({ page }) => {
   await page.getByLabel("dropdown").selectOption("Dataset 4");
   await page.getByRole("button", { name: "Load" }).click();
   await expect(page.locator("#root")).toContainText("Load");
-  await expect(page.getByLabel("select history")).toBeVisible();
+  await expect(page.getByLabel("load data")).toBeVisible();
   await expect(page.locator("thead")).toContainText("Property ID");
   await expect(page.locator("tbody")).toContainText("10");
   await expect(page.locator("tbody")).toContainText("11");
@@ -119,7 +119,7 @@ test("test data 5", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByLabel("dropdown").selectOption("Dataset 5");
   await page.getByRole("button", { name: "Load" }).click();
-  await expect(page.getByLabel("select history")).toBeVisible();
+  await expect(page.getByLabel("load data")).toBeVisible();
   await expect(page.locator("thead")).toContainText("Property ID");
   await expect(page.locator("tbody")).toContainText("13");
   await expect(page.locator("tbody")).toContainText("14");
@@ -150,10 +150,10 @@ test("load consecutive and exit", async ({ page }) => {
   await page.getByRole("cell", { name: "Address" }).click();
   await page.getByRole("cell", { name: "3" }).nth(1).click();
   await page.getByRole("cell", { name: "2" }).nth(2).click();
-  await page.getByLabel("select history").click();
-  await page.getByLabel("select history").click();
-  await page.getByLabel("select history").click();
-  await page.getByLabel("select history").click();
+  await page.getByLabel("load data").click();
+  await page.getByLabel("load data").click();
+  await page.getByLabel("load data").click();
+  await page.getByLabel("load data").click();
   await page.getByLabel("dropdown").selectOption("Dataset 4");
   await expect(page.locator("thead")).toContainText("Property ID");
   await expect(page.locator("tbody")).toContainText("1");
@@ -166,7 +166,7 @@ test("load consecutive and exit", async ({ page }) => {
   await expect(page.locator("tbody")).toContainText("Riverside");
   await expect(page.locator("tbody")).toContainText("12");
   await page.getByLabel("dropdown").selectOption("Dataset 2");
-  await page.getByLabel("select history").click();
+  await page.getByLabel("load data").click();
   //below tests to make sure NDI... is not there before pressing load.
   await expect(
     page.getByRole("cell", { name: "NDI Ogemawahj Rd" })
@@ -203,7 +203,7 @@ test("test login, load multiple datasets, log out", async ({ page }) => {
   ).not.toBeVisible();
   await page.getByLabel("Login").click();
   await page.getByRole("button", { name: "Load" }).click();
-  await expect(page.getByLabel("select history")).toBeVisible();
+  await expect(page.getByLabel("load data")).toBeVisible();
   await expect(
     page.getByRole("cell", { name: "1", exact: true })
   ).toBeVisible();
