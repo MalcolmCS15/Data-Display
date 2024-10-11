@@ -7,7 +7,7 @@
   background-color: rgb(20, 20, 20);
   min-height: 8vh;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   padding: 10px 10px;
   font-size: calc(1px + 2vmin);

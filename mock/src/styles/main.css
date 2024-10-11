@@ -22,6 +22,14 @@
   text-align: left;
 }
 
+.login-button {
+  margin: auto;
+  display: block;
+  color: red;
+  background-color: white;
+  animation: 3s linear 1s infinite running slidein;
+}
+
 button {
   margin: auto;
   display: block;
@@ -76,12 +84,11 @@ button {
 
   .select-input-container {
     display: flex;
-    justify-content: center; 
+    justify-content: center;
     margin-top: 20px;
   }
-  
+
   .select-container {
     width: 100%;
   }
-
 }

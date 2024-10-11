@@ -21,7 +21,9 @@ function App({}: { children: React.ReactNode; modal: React.ReactNode }) {
     <div className="App">
       <header className="App-header">
         <h1 aria-label="Mock Header">Real Estate Viewer</h1>
-        <LoginButton isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />
+        <header className="login button">
+          <LoginButton isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />
+        </header>
       </header>
       {isLoggedIn && <Select />}
       <div id="modal-root"></div>
