@@ -34,10 +34,12 @@ export interface Tab {
  *
  */
 export function Select() {
-  const [selectedDataset, setSelectedDataset] = useState<(string | number)[][]>([]);
-  
+  const [selectedDataset, setSelectedDataset] = useState<(string | number)[][]>(
+    []
+  );
+
   // TODO 2: set-up a React useState variable here to update the main display area once you click the submit button,
-  //    then, pass this variable in as a prop to SelectHistory below and uncomment it
+  // then, pass this variable in as a prop to SelectHistory below and uncomment it
 
   return (
     <div className="min-h-[95vh] relative">

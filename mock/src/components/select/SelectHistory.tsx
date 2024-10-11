@@ -10,7 +10,6 @@ import { histEntry } from "./Select";
  */
 interface SelectHistoryProps {
   data: (string | number)[][];
-
 }
 
 /**

@@ -6,7 +6,7 @@
 }
 
 .select-history {
-  height: 100vh;
+  height: 60vh;
   margin: auto;
   display: block;
   overflow: scroll;
@@ -14,7 +14,7 @@
 
 .dropdown {
   width: 10vw;
-  margin: 100px;
+  margin: 2.5vh;
   cursor: pointer;
 }
 
@@ -22,7 +22,7 @@
   text-align: left;
 }
 
-button { 
+button {
   margin: auto;
   display: block;
   color: red;
@@ -32,6 +32,7 @@ button {
 
 .select-history table {
   width: 100%;
+  height: fit-content;
   border-collapse: collapse;
   overflow-x: auto;
 }
