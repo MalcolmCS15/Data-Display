@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "../../styles/main.css";
 import { SelectInput } from "./SelectInput";
-import { SelectHistory } from "./SelectHistory";
+import { LoadData } from "./LoadData";
 
 /**
  * A histEntry interface to structure each single output stored in the main output area
@@ -39,13 +39,13 @@ export function Select() {
   );
 
   // TODO 2: set-up a React useState variable here to update the main display area once you click the submit button,
-  // then, pass this variable in as a prop to SelectHistory below and uncomment it
+  // then, pass this variable in as a prop to LoadData below and uncomment it
 
   return (
     <div className="min-h-[95vh] relative">
       <div className="w-full" style={{ width: "100%" }}>
         <div className="select-container" aria-label="Select container">
-          <SelectHistory data={selectedDataset} />
+          <LoadData data={selectedDataset} />
         </div>
         <hr />
         <SelectInput setSelectedDataset={setSelectedDataset} />

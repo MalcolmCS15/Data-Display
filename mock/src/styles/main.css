@@ -5,7 +5,7 @@
   min-height: 95vh;
 }
 
-.select-history {
+.load-data {
   height: 60vh;
   margin: auto;
   display: block;
@@ -30,25 +30,25 @@ button {
   animation: 3s linear 1s infinite running slidein;
 }
 
-.select-history table {
+.load-data table {
   width: 100%;
   height: fit-content;
   border-collapse: collapse;
   overflow-x: auto;
 }
 
-.select-history th,
-.select-history td {
+.load-data th,
+.load-data td {
   border: 1px solid red;
   padding: 8px;
   text-align: left;
 }
 
-.select-history tr:nth-child(even) {
+.load-data tr:nth-child(even) {
   background-color: rgba(255, 255, 255, 0);
 }
 
-.select-history tr:hover {
+.load-data tr:hover {
   background-color: #c21b1b36;
 }
 
@@ -59,7 +59,7 @@ button {
     width: 80%;
   }
 
-  .select-history table {
+  .load-data table {
     font-size: 12px;
   }
 }
@@ -70,7 +70,7 @@ button {
     width: 20%;
   }
 
-  .select-history table {
+  .load-data table {
     font-size: 16px;
   }
 }

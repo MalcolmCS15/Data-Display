@@ -8,7 +8,7 @@ import { histEntry } from "./Select";
  * history: an array holding the history entries that are to be
  *  outputted to the end-user in the main output area
  */
-interface SelectHistoryProps {
+interface LoadDataProps {
   data: (string | number)[][];
 }
 
@@ -19,7 +19,7 @@ interface SelectHistoryProps {
  * @param props the history entries (see SelectHistoryProps for more details)
  * @returns JSX that will print a tabular view of the passed in data
  */
-export function SelectHistory({ data }: SelectHistoryProps) {
+export function LoadData({ data }: LoadDataProps) {
   if (!data || data.length === 0) {
     return <div>Select Data Below.</div>;
   }
@@ -28,7 +28,7 @@ export function SelectHistory({ data }: SelectHistoryProps) {
   const rows = data.slice(1);
 
   return (
-    <div className="select-history" aria-label="select history">
+    <div className="load-data" aria-label="load-data">
       <table>
         <thead>
           <tr>

@@ -9,9 +9,8 @@ import { expect, test } from "@playwright/test";
  */
 
 // If you needed to do something before every test case...
-test.beforeEach(() => {
-  // ... you'd put it here.
-  // TODO 5: Is there something we need to do before every test case to avoid repeating code?
+test.beforeEach(async ({ page }) => {
+  await page.goto("http://localhost:8000/");
 });
 
 /**
@@ -38,12 +37,179 @@ test("on page load, i dont see the input box until login", async ({ page }) => {
   await expect(page.getByLabel("dropdown")).toBeVisible();
 });
 
-test("on page load, i see a submit button", async ({ page }) => {
-  // TODO 5 WITH TA: Fill this in!
+test("test everything shows upon creation", async ({ page }) => {
+  await expect(page.getByLabel("Mock Header")).toContainText("Mock");
+  await expect(page.getByLabel("Login")).toContainText("Login");
+  await expect(page.getByText("MockLogin")).toBeVisible();
+  await expect(page.getByLabel("Mock Header")).toBeVisible();
+  await expect(page.getByLabel("Login")).toBeVisible();
 });
 
-test("after I click the submit button, i see the dropdown text in the output area", async ({
-  page,
-}) => {
-  // TODO 5 WITH TA: Fill this in to test your button push functionality!
+test("test things show up upon login", async ({ page }) => {
+  await page.getByLabel("Login").click();
+  await expect(page.getByLabel("Mock Header")).toBeVisible();
+  await expect(page.getByLabel("Mock Header")).toContainText("Welcome!");
+  await expect(page.getByLabel("Sign Out")).toBeVisible();
+  await expect(page.getByLabel("Sign Out")).toContainText("Sign out");
+  await expect(page.getByText("Select Data Below.")).toBeVisible();
+  await expect(
+    page.getByLabel("Select container").locator("div")
+  ).toContainText("Select Data Below.");
+  await expect(page.getByLabel("dropdown")).toBeVisible();
+  await expect(page.getByLabel("dropdown")).toContainText(
+    "Dataset 1Dataset 2Dataset 3Dataset 4Dataset 5"
+  );
+  await expect(page.getByRole("button", { name: "Load" })).toBeVisible();
+  await expect(page.locator("#root")).toContainText("Load");
+});
+
+test("test dataset one", async ({ page }) => {
+  await page.getByLabel("Login").click();
+  await page.getByRole("button", { name: "Load" }).click();
+  await expect(page.getByLabel("select history")).toBeVisible();
+  await expect(page.locator("thead")).toContainText("Property ID");
+  await page.getByRole("cell", { name: "Address" }).click();
+  await expect(page.locator("tbody")).toContainText("1");
+  await expect(page.locator("tbody")).toContainText("2");
+});
+
+test("test datset two", async ({ page }) => {
+  await page.getByLabel("Login").click();
+  await page.getByLabel("dropdown").selectOption("Dataset 2");
+  await page.getByRole("button", { name: "Load" }).click();
+  await expect(page.getByLabel("select history")).toBeVisible();
+  await expect(page.locator("thead")).toContainText("Property ID");
+  await expect(page.locator("tbody")).toContainText("3");
+  await expect(page.locator("tbody")).toContainText("4");
+  await expect(page.locator("tbody")).toContainText("5");
+  await expect(page.locator("tbody")).toContainText("6");
+});
+
+test("test dataset 3", async ({ page }) => {
+  await page.getByLabel("Login").click();
+  await page.getByLabel("dropdown").selectOption("Dataset 3");
+  await page.getByRole("button", { name: "Load" }).click();
+  await expect(page.getByLabel("select history")).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Property ID" })).toBeVisible();
+  await expect(page.locator("tbody")).toContainText("7");
+  await expect(page.locator("tbody")).toContainText("8");
+  await expect(page.getByRole("cell", { name: "9" })).toBeVisible();
+  await expect(page.locator("tbody")).toContainText("9");
+  await expect(
+    page.getByText(
+      "Property IDAddressPriceBedroomsBathroomsStatusAgent7404 Cedar St$150,"
+    )
+  ).toBeVisible();
+});
+
+test("test dataset 4", async ({ page }) => {
+  await page.getByLabel("Login").click();
+  await page.getByLabel("dropdown").selectOption("Dataset 4");
+  await page.getByRole("button", { name: "Load" }).click();
+  await expect(page.locator("#root")).toContainText("Load");
+  await expect(page.getByLabel("select history")).toBeVisible();
+  await expect(page.locator("thead")).toContainText("Property ID");
+  await expect(page.locator("tbody")).toContainText("10");
+  await expect(page.locator("tbody")).toContainText("11");
+  await expect(page.locator("tbody")).toContainText("12");
+  await expect(page.locator("thead")).toContainText("School District");
+});
+
+test("test data 5", async ({ page }) => {
+  await page.getByLabel("Login").click();
+  await page.getByLabel("dropdown").selectOption("Dataset 5");
+  await page.getByRole("button", { name: "Load" }).click();
+  await expect(page.getByLabel("select history")).toBeVisible();
+  await expect(page.locator("thead")).toContainText("Property ID");
+  await expect(page.locator("tbody")).toContainText("13");
+  await expect(page.locator("tbody")).toContainText("14");
+  await expect(page.locator("tbody")).toContainText("15");
+  await expect(page.getByLabel("dropdown")).toContainText(
+    "Dataset 1Dataset 2Dataset 3Dataset 4Dataset 5"
+  );
+  await expect(page.locator("#root")).toContainText("Load");
+  await expect(page.getByLabel("Mock Header")).toContainText("Welcome!");
+  await expect(page.getByLabel("Sign Out")).toContainText("Sign out");
+});
+
+test("load consecutive and exit", async ({ page }) => {
+  await page.goto("http://localhost:8000/");
+  await expect(page.getByLabel("Mock Header")).toContainText("Mock");
+  await expect(page.getByLabel("Login")).toContainText("Login");
+  await page.getByLabel("Login").click();
+  await expect(page.getByLabel("Mock Header")).toBeVisible();
+  await expect(page.getByLabel("Sign Out")).toBeVisible();
+  await page.getByRole("button", { name: "Load" }).click();
+  await page.getByRole("cell", { name: "$250,000" }).click();
+  await page.getByRole("cell", { name: "$300,000" }).click();
+  await page.getByRole("cell", { name: "Elm St" }).click();
+  await page.getByRole("cell", { name: "Main St" }).click();
+  await page.getByLabel("Mock Header").click();
+  await page.getByRole("cell", { name: "2" }).nth(3).click();
+  await page.getByRole("cell", { name: "Property ID" }).click();
+  await page.getByRole("cell", { name: "Address" }).click();
+  await page.getByRole("cell", { name: "3" }).nth(1).click();
+  await page.getByRole("cell", { name: "2" }).nth(2).click();
+  await page.getByLabel("select history").click();
+  await page.getByLabel("select history").click();
+  await page.getByLabel("select history").click();
+  await page.getByLabel("select history").click();
+  await page.getByLabel("dropdown").selectOption("Dataset 4");
+  await expect(page.locator("thead")).toContainText("Property ID");
+  await expect(page.locator("tbody")).toContainText("1");
+  await page.getByRole("button", { name: "Load" }).click();
+  await expect(
+    page.getByRole("cell", { name: "10", exact: true })
+  ).toBeVisible();
+  await expect(page.locator("tbody")).toContainText("808 Chestnut St");
+  await expect(page.locator("thead")).toContainText("Neighborhood");
+  await expect(page.locator("tbody")).toContainText("Riverside");
+  await expect(page.locator("tbody")).toContainText("12");
+  await page.getByLabel("dropdown").selectOption("Dataset 2");
+  await page.getByLabel("select history").click();
+  //below tests to make sure NDI... is not there before pressing load.
+  await expect(
+    page.getByRole("cell", { name: "NDI Ogemawahj Rd" })
+  ).not.toBeVisible();
+  await page.getByRole("button", { name: "Load" }).click();
+  await expect(page.locator("tbody")).toContainText("NDI Ogemawahj Rd");
+  await expect(page.locator("tbody")).toContainText("6");
+  await expect(page.getByLabel("Sign Out")).toBeVisible();
+  await page.getByLabel("Sign Out").click();
+  await expect(page.getByLabel("Mock Header")).toContainText("Mock");
+  await expect(page.getByLabel("Login")).toContainText("Login");
+});
+
+test("test things disappear after log out", async ({ page }) => {
+  await page.getByLabel("Login").click();
+  await expect(page.getByRole("button", { name: "Load" })).toBeVisible();
+  await expect(page.getByLabel("dropdown")).toBeVisible();
+  await expect(page.getByText("Select Data Below.")).toBeVisible();
+  await page.getByLabel("Sign Out").click();
+  await expect(page.getByRole("button", { name: "Load" })).not.toBeVisible();
+  await expect(page.getByLabel("dropdown")).not.toBeVisible();
+  await expect(page.getByText("Select Data Below.")).not.toBeVisible();
+});
+
+test("test login, load multiple datasets, log out", async ({ page }) => {
+  await page.getByLabel("Login").click();
+  await page.getByRole("button", { name: "Load" }).click();
+  await expect(
+    page.getByRole("cell", { name: "1", exact: true })
+  ).toBeVisible();
+  await page.getByLabel("Sign Out").click();
+  await expect(
+    page.getByRole("cell", { name: "1", exact: true })
+  ).not.toBeVisible();
+  await page.getByLabel("Login").click();
+  await page.getByRole("button", { name: "Load" }).click();
+  await expect(page.getByLabel("select history")).toBeVisible();
+  await expect(
+    page.getByRole("cell", { name: "1", exact: true })
+  ).toBeVisible();
+  await page.getByLabel("dropdown").selectOption("Dataset 4");
+  await page.getByRole("button", { name: "Load" }).click();
+  await expect(page.getByRole("cell", { name: "Chestnut St" })).toBeVisible();
+  await page.getByLabel("Sign Out").click();
+  await expect(page.getByLabel("Mock Header")).toContainText("Mock");
 });
