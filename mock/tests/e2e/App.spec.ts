@@ -37,6 +37,7 @@ test("on page load, i dont see the input box until login", async ({ page }) => {
   await expect(page.getByLabel("dropdown")).toBeVisible();
 });
 
+//makes sure everything shows up
 test("test everything shows upon creation", async ({ page }) => {
   await expect(page.getByLabel("Mock Header")).toContainText(
     "Real Estate Viewer"
@@ -47,6 +48,7 @@ test("test everything shows upon creation", async ({ page }) => {
   await expect(page.getByLabel("Login")).toBeVisible();
 });
 
+//makes sure everything is there once you log in
 test("test things show up upon login", async ({ page }) => {
   await page.getByLabel("Login").click();
   await expect(page.getByLabel("Mock Header")).toBeVisible();
@@ -67,6 +69,7 @@ test("test things show up upon login", async ({ page }) => {
   await expect(page.locator("#root")).toContainText("Submit");
 });
 
+//makes sure one works
 test("test dataset one", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByRole("button", { name: "Submit" }).click();
@@ -77,6 +80,7 @@ test("test dataset one", async ({ page }) => {
   await expect(page.locator("tbody")).toContainText("2");
 });
 
+//makes sure everything in 2 works
 test("test datset two", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByLabel("dropdown").selectOption("Dataset 2");
@@ -89,6 +93,7 @@ test("test datset two", async ({ page }) => {
   await expect(page.locator("tbody")).toContainText("6");
 });
 
+//makes sure everything in 3 works
 test("test dataset 3", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByLabel("dropdown").selectOption("Dataset 3");
@@ -106,6 +111,7 @@ test("test dataset 3", async ({ page }) => {
   ).toBeVisible();
 });
 
+//makes sure everything in 4 works
 test("test dataset 4", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByLabel("dropdown").selectOption("Dataset 4");
@@ -119,6 +125,7 @@ test("test dataset 4", async ({ page }) => {
   await expect(page.locator("thead")).toContainText("School District");
 });
 
+//makes sure everything in 5 works
 test("test data 5", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByLabel("dropdown").selectOption("Dataset 5");
@@ -138,6 +145,7 @@ test("test data 5", async ({ page }) => {
   await expect(page.getByLabel("Sign Out")).toContainText("Sign out");
 });
 
+//makes sure everything works if you load many times
 test("load consecutive and exit", async ({ page }) => {
   await page.goto("http://localhost:8000/");
   await expect(page.getByLabel("Mock Header")).toContainText(
@@ -180,6 +188,7 @@ test("load consecutive and exit", async ({ page }) => {
     page.getByRole("cell", { name: "NDI Ogemawahj Rd" })
   ).not.toBeVisible();
   await page.getByRole("button", { name: "Submit" }).click();
+  //now is there
   await expect(page.locator("tbody")).toContainText("NDI Ogemawahj Rd");
   await expect(page.locator("tbody")).toContainText("6");
   await expect(page.getByLabel("Sign Out")).toBeVisible();
@@ -190,6 +199,7 @@ test("load consecutive and exit", async ({ page }) => {
   await expect(page.getByLabel("Login")).toContainText("Login");
 });
 
+//makes sure everything is gone when signing out
 test("test things disappear after log out", async ({ page }) => {
   await page.getByLabel("Login").click();
   await expect(page.getByRole("button", { name: "Submit" })).toBeVisible();
@@ -201,6 +211,7 @@ test("test things disappear after log out", async ({ page }) => {
   await expect(page.getByText("Select Data Below.")).not.toBeVisible();
 });
 
+//makes sure everything works from multiple combos
 test("test login, load multiple datasets, log out", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByRole("button", { name: "Submit" }).click();
