@@ -2,7 +2,7 @@ import "../../styles/main.css";
 import { histEntry } from "./Select";
 
 /**
- * A interface for the props that are passed into SelectHistory.
+ * A interface for the props that are passed into LoadDAta.
  *
  * @params
  * history: an array holding the history entries that are to be
@@ -13,10 +13,10 @@ interface LoadDataProps {
 }
 
 /**
- * Builds a SelectHistory component that displays the output area according
+ * Builds a LoadData component that displays the output area according
  *  to any commands inputted by the user.
  *
- * @param props the history entries (see SelectHistoryProps for more details)
+ * @param props the history entries (see LoadDataProps for more details)
  * @returns JSX that will print a tabular view of the passed in data
  */
 export function LoadData({ data }: LoadDataProps) {

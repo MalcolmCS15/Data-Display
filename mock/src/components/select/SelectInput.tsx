@@ -17,6 +17,7 @@ interface SelectInputProps {
 
 type DatasetKey = keyof typeof datasets;
 
+//This selects the input of the dropdown menu, returning a
 export function SelectInput({
   setSelectedDataset,
 }: {

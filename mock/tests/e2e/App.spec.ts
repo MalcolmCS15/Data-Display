@@ -38,9 +38,11 @@ test("on page load, i dont see the input box until login", async ({ page }) => {
 });
 
 test("test everything shows upon creation", async ({ page }) => {
-  await expect(page.getByLabel("Mock Header")).toContainText("Mock");
+  await expect(page.getByLabel("Mock Header")).toContainText(
+    "Real Estate Viewer"
+  );
   await expect(page.getByLabel("Login")).toContainText("Login");
-  await expect(page.getByText("MockLogin")).toBeVisible();
+  await expect(page.getByText("Real Estate ViewerLogin")).toBeVisible();
   await expect(page.getByLabel("Mock Header")).toBeVisible();
   await expect(page.getByLabel("Login")).toBeVisible();
 });
@@ -48,7 +50,9 @@ test("test everything shows upon creation", async ({ page }) => {
 test("test things show up upon login", async ({ page }) => {
   await page.getByLabel("Login").click();
   await expect(page.getByLabel("Mock Header")).toBeVisible();
-  await expect(page.getByLabel("Mock Header")).toContainText("Welcome!");
+  await expect(page.getByLabel("Mock Header")).toContainText(
+    "Real Estate Viewer"
+  );
   await expect(page.getByLabel("Sign Out")).toBeVisible();
   await expect(page.getByLabel("Sign Out")).toContainText("Sign out");
   await expect(page.getByText("Select Data Below.")).toBeVisible();
@@ -59,13 +63,13 @@ test("test things show up upon login", async ({ page }) => {
   await expect(page.getByLabel("dropdown")).toContainText(
     "Dataset 1Dataset 2Dataset 3Dataset 4Dataset 5"
   );
-  await expect(page.getByRole("button", { name: "Load" })).toBeVisible();
-  await expect(page.locator("#root")).toContainText("Load");
+  await expect(page.getByRole("button", { name: "Submit" })).toBeVisible();
+  await expect(page.locator("#root")).toContainText("Submit");
 });
 
 test("test dataset one", async ({ page }) => {
   await page.getByLabel("Login").click();
-  await page.getByRole("button", { name: "Load" }).click();
+  await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.getByLabel("load data")).toBeVisible();
   await expect(page.locator("thead")).toContainText("Property ID");
   await page.getByRole("cell", { name: "Address" }).click();
@@ -76,7 +80,7 @@ test("test dataset one", async ({ page }) => {
 test("test datset two", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByLabel("dropdown").selectOption("Dataset 2");
-  await page.getByRole("button", { name: "Load" }).click();
+  await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.getByLabel("load data")).toBeVisible();
   await expect(page.locator("thead")).toContainText("Property ID");
   await expect(page.locator("tbody")).toContainText("3");
@@ -88,7 +92,7 @@ test("test datset two", async ({ page }) => {
 test("test dataset 3", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByLabel("dropdown").selectOption("Dataset 3");
-  await page.getByRole("button", { name: "Load" }).click();
+  await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.getByLabel("load data")).toBeVisible();
   await expect(page.getByRole("cell", { name: "Property ID" })).toBeVisible();
   await expect(page.locator("tbody")).toContainText("7");
@@ -105,8 +109,8 @@ test("test dataset 3", async ({ page }) => {
 test("test dataset 4", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByLabel("dropdown").selectOption("Dataset 4");
-  await page.getByRole("button", { name: "Load" }).click();
-  await expect(page.locator("#root")).toContainText("Load");
+  await page.getByRole("button", { name: "Submit" }).click();
+  await expect(page.locator("#root")).toContainText("Submit");
   await expect(page.getByLabel("load data")).toBeVisible();
   await expect(page.locator("thead")).toContainText("Property ID");
   await expect(page.locator("tbody")).toContainText("10");
@@ -118,7 +122,7 @@ test("test dataset 4", async ({ page }) => {
 test("test data 5", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByLabel("dropdown").selectOption("Dataset 5");
-  await page.getByRole("button", { name: "Load" }).click();
+  await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.getByLabel("load data")).toBeVisible();
   await expect(page.locator("thead")).toContainText("Property ID");
   await expect(page.locator("tbody")).toContainText("13");
@@ -127,19 +131,23 @@ test("test data 5", async ({ page }) => {
   await expect(page.getByLabel("dropdown")).toContainText(
     "Dataset 1Dataset 2Dataset 3Dataset 4Dataset 5"
   );
-  await expect(page.locator("#root")).toContainText("Load");
-  await expect(page.getByLabel("Mock Header")).toContainText("Welcome!");
+  await expect(page.locator("#root")).toContainText("Submit");
+  await expect(page.getByLabel("Mock Header")).toContainText(
+    "Real Estate Viewer"
+  );
   await expect(page.getByLabel("Sign Out")).toContainText("Sign out");
 });
 
 test("load consecutive and exit", async ({ page }) => {
   await page.goto("http://localhost:8000/");
-  await expect(page.getByLabel("Mock Header")).toContainText("Mock");
+  await expect(page.getByLabel("Mock Header")).toContainText(
+    "Real Estate Viewer"
+  );
   await expect(page.getByLabel("Login")).toContainText("Login");
   await page.getByLabel("Login").click();
   await expect(page.getByLabel("Mock Header")).toBeVisible();
   await expect(page.getByLabel("Sign Out")).toBeVisible();
-  await page.getByRole("button", { name: "Load" }).click();
+  await page.getByRole("button", { name: "Submit" }).click();
   await page.getByRole("cell", { name: "$250,000" }).click();
   await page.getByRole("cell", { name: "$300,000" }).click();
   await page.getByRole("cell", { name: "Elm St" }).click();
@@ -157,7 +165,7 @@ test("load consecutive and exit", async ({ page }) => {
   await page.getByLabel("dropdown").selectOption("Dataset 4");
   await expect(page.locator("thead")).toContainText("Property ID");
   await expect(page.locator("tbody")).toContainText("1");
-  await page.getByRole("button", { name: "Load" }).click();
+  await page.getByRole("button", { name: "Submit" }).click();
   await expect(
     page.getByRole("cell", { name: "10", exact: true })
   ).toBeVisible();
@@ -171,29 +179,31 @@ test("load consecutive and exit", async ({ page }) => {
   await expect(
     page.getByRole("cell", { name: "NDI Ogemawahj Rd" })
   ).not.toBeVisible();
-  await page.getByRole("button", { name: "Load" }).click();
+  await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.locator("tbody")).toContainText("NDI Ogemawahj Rd");
   await expect(page.locator("tbody")).toContainText("6");
   await expect(page.getByLabel("Sign Out")).toBeVisible();
   await page.getByLabel("Sign Out").click();
-  await expect(page.getByLabel("Mock Header")).toContainText("Mock");
+  await expect(page.getByLabel("Mock Header")).toContainText(
+    "Real Estate Viewer"
+  );
   await expect(page.getByLabel("Login")).toContainText("Login");
 });
 
 test("test things disappear after log out", async ({ page }) => {
   await page.getByLabel("Login").click();
-  await expect(page.getByRole("button", { name: "Load" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Submit" })).toBeVisible();
   await expect(page.getByLabel("dropdown")).toBeVisible();
   await expect(page.getByText("Select Data Below.")).toBeVisible();
   await page.getByLabel("Sign Out").click();
-  await expect(page.getByRole("button", { name: "Load" })).not.toBeVisible();
+  await expect(page.getByRole("button", { name: "Submit" })).not.toBeVisible();
   await expect(page.getByLabel("dropdown")).not.toBeVisible();
   await expect(page.getByText("Select Data Below.")).not.toBeVisible();
 });
 
 test("test login, load multiple datasets, log out", async ({ page }) => {
   await page.getByLabel("Login").click();
-  await page.getByRole("button", { name: "Load" }).click();
+  await page.getByRole("button", { name: "Submit" }).click();
   await expect(
     page.getByRole("cell", { name: "1", exact: true })
   ).toBeVisible();
@@ -202,14 +212,16 @@ test("test login, load multiple datasets, log out", async ({ page }) => {
     page.getByRole("cell", { name: "1", exact: true })
   ).not.toBeVisible();
   await page.getByLabel("Login").click();
-  await page.getByRole("button", { name: "Load" }).click();
+  await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.getByLabel("load data")).toBeVisible();
   await expect(
     page.getByRole("cell", { name: "1", exact: true })
   ).toBeVisible();
   await page.getByLabel("dropdown").selectOption("Dataset 4");
-  await page.getByRole("button", { name: "Load" }).click();
+  await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.getByRole("cell", { name: "Chestnut St" })).toBeVisible();
   await page.getByLabel("Sign Out").click();
-  await expect(page.getByLabel("Mock Header")).toContainText("Mock");
+  await expect(page.getByLabel("Mock Header")).toContainText(
+    "Real Estate Viewer"
+  );
 });
