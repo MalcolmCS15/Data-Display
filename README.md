@@ -22,8 +22,12 @@ We tested extensively using playwright codegen. All buttons were pressed in all 
 
 # How to
 
-Press the buttongs! Very self-explanatory.
+Press the buttons! You must login before accessing the data, and make sure to press "Submit" to make the data change to your desired dataset. Very self-explanatory.
 
 # Collaboration
 
 We worked together as a team and used ChatGPT(Oct 11 Version) extensively to help produce syntax in the new language. Given we don't know how any of the languages worked, we asked it for the syntax on rendering the table, styling certain elements, and also intially explaining certain lines the starter program. This sprint was and is super confusing. All of the logic, however, and design was done by us. ChatGPT acted as an "interpretor" for typescript and react.
+
+# Github
+
+https://github.com/cs0320-f24/mock-rstodoln-mrgrant.git
