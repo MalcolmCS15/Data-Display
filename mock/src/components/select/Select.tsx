@@ -2,6 +2,7 @@ import { useState } from "react";
 import "../../styles/main.css";
 import { SelectInput } from "./SelectInput";
 import { LoadData } from "./LoadData";
+import { BarGraph } from "./BarGraph";
 
 /**
  * A histEntry interface to structure each single output stored in the main output area
@@ -46,6 +47,7 @@ export function Select() {
         </div>
         <hr />
         <SelectInput setSelectedDataset={setSelectedDataset} />
+        <BarGraph isData={selectedDataset.length > 0} />
       </div>
     </div>
   );

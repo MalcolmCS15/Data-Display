@@ -31,7 +31,7 @@ h1 {
 
 button {
   border-radius: 10px;
-  border: 1px solid transparent;
+  border: 1px solid black;
   padding: 0.2em 1.15em;
   font-size: 1.5em;
   font-weight: 500;

@@ -5,6 +5,14 @@
   min-height: 95vh;
 }
 
+.select-input-container {
+  max-height: 10vh;
+}
+
+.bar-graph {
+  margin-top: 10px;
+}
+
 .load-data {
   height: 60vh;
   margin: auto;
