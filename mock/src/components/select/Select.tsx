@@ -35,20 +35,14 @@ export interface Tab {
  *
  */
 export function Select() {
-  const [selectedDataset, setSelectedDataset] = useState<(string | number)[][]>(
-    []
-  );
+  const [selectedDataset, setSelectedDataset] = useState<(string | number)[][]>([]);
 
   return (
-    <div className="min-h-[95vh] relative">
-      <div className="w-full" style={{ width: "100%" }}>
-        <div className="select-container" aria-label="Select container">
-          <LoadData data={selectedDataset} />
-        </div>
-        <hr />
-        <SelectInput setSelectedDataset={setSelectedDataset} />
-        <BarGraph isData={selectedDataset.length > 0} />
-      </div>
+    <div className="select-container">
+      <SelectInput setSelectedDataset={setSelectedDataset} />
+      {selectedDataset.length > 0 && (
+        <BarGraph isData={selectedDataset.length > 0} dataset={selectedDataset} />
+      )}
     </div>
   );
 }

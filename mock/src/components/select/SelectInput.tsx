@@ -1,33 +1,16 @@
-import { Dispatch, SetStateAction, useState } from "react";
+import { useState } from "react";
 import "../../styles/main.css";
-import { histEntry } from "./Select";
 import { datasets } from "../../mockedJson";
-
-/**
- * A interface for SelectInput.
- *
- * @params
- * data: the array storing the data
- * setData: function to load new data to the data array
- */
-interface SelectInputProps {
-  data: Array<histEntry>;
-  setData: Dispatch<SetStateAction<Array<histEntry>>>;
-}
 
 type DatasetKey = keyof typeof datasets;
 
-//This selects the input of the dropdown menu, returning a
-export function SelectInput({
-  setSelectedDataset,
-}: {
+interface SelectInputProps {
   setSelectedDataset: (data: (string | number)[][]) => void;
-}) {
-  const datasetKeys = Object.keys(datasets) as DatasetKey[];
+}
 
-  const [selectedOption, setSelectedOption] = useState<DatasetKey>(
-    datasetKeys[0]
-  );
+export function SelectInput({ setSelectedDataset }: SelectInputProps) {
+  const datasetKeys = Object.keys(datasets) as DatasetKey[];
+  const [selectedOption, setSelectedOption] = useState<DatasetKey>(datasetKeys[0]);
 
   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedOption(event.target.value as DatasetKey);
@@ -39,7 +22,7 @@ export function SelectInput({
   };
 
   return (
-    <div className="select-input">
+    <div className="select-input-container">
       <select
         className="dropdown"
         name="dropdown"
