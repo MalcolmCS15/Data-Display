@@ -10,7 +10,7 @@
 }
 
 .bar-graph {
-  margin-top: 10px;
+  margin-top: 20px;
 }
 
 .load-data {
@@ -43,7 +43,6 @@ button {
   display: block;
   color: red;
   background-color: white;
-  animation: 3s linear 1s infinite running slidein;
 }
 
 .load-data table {
