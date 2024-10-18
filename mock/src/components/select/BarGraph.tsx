@@ -91,7 +91,8 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
           {
             label: `${yAxis} vs ${xAxis}`,
             data: dataValues,
-            backgroundColor: "rgba(255, 0, 0, 0.6)", // Red color
+            backgroundColor: "rgba(255, 0, 0, 0.9)", // Red color
+            hoverBackgroundColor: "rgba(255, 0, 0, 1)",
           },
         ],
       });
