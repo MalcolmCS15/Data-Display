@@ -8,8 +8,8 @@
 .select-input-container {
   display: flex;
   justify-content: center; /* Centers the container's content */
-  align-items: center;     /* Vertically centers the items */
-  flex-wrap: wrap;         /* Allows wrapping on smaller screens */
+  align-items: center; /* Vertically centers the items */
+  flex-wrap: wrap; /* Allows wrapping on smaller screens */
   margin-top: 20px;
 }
 
@@ -25,18 +25,18 @@
 }
 
 .dropdown {
-  width: 250px;      /* Adjust the width to accommodate content */
+  width: 250px; /* Adjust the width to accommodate content */
   padding: 0.9em;
   margin-right: 10px; /* Space between dropdown and button */
   cursor: pointer;
 }
 
 .submit-button {
-  padding: 0.5em .8em;
+  padding: 0.5em 0.8em;
   font-size: 1.2em;
   background-color: white;
-  color: red;             
-  border: 1px solid black;   
+  color: red;
+  border: 1px solid black;
   cursor: pointer;
 }
 
@@ -60,13 +60,13 @@ button {
 }
 
 button.submit-button {
-  margin: 0;               
-  display: inline-block;   
+  margin: 0;
+  display: inline-block;
 }
 
 select.dropdown {
-  margin: 0;               
-  display: inline-block;   
+  margin: 0;
+  display: inline-block;
 }
 
 .load-data table {
@@ -110,14 +110,13 @@ select.dropdown {
   padding: 5px;
 }
 
-
 .dataset-display {
   margin: 20px auto;
   overflow-x: auto;
 }
 
 .dataset-table {
-  width: 80%;
+  width: 100%;
   border-collapse: collapse;
 }
 
@@ -136,6 +135,16 @@ select.dropdown {
   background-color: none;
 }
 
+.chart-container {
+  max-width: 800px;
+  height: 500px;
+  margin: 20px auto;
+}
+
+.bar-graph canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
 
 /* Responsive design */
 @media screen and (max-width: 480px) {

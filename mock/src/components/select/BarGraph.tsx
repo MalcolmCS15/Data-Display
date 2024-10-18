@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { Bar } from "react-chartjs-2";
 import "../../styles/main.css";
+import "chart.js/auto";
 
 interface BarGraphProps {
   isData: boolean;
@@ -10,20 +12,94 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
   const [isTableView, setIsTableView] = useState<boolean>(true);
   const [xAxis, setXAxis] = useState<string>("");
   const [yAxis, setYAxis] = useState<string>("");
+  const [chartData, setChartData] = useState<any>(null);
+  const [numericHeaders, setNumericHeaders] = useState<string[]>([]);
 
   const headers = dataset.length > 0 ? dataset[0].map(String) : [];
 
-  const handleButtonClick = () => {
-    setIsTableView((prevIsTableView) => {
-      const newIsTableView = !prevIsTableView;
+  // Function to get numeric headers
+  function getNumericHeaders(
+    dataset: (string | number)[][],
+    headers: string[]
+  ): string[] {
+    const numericHeaders: string[] = [];
 
-      if (!newIsTableView && headers.length >= 2) {
-        setXAxis(headers[0]);
-        setYAxis(headers[1]);
+    headers.forEach((header, index) => {
+      const isNumericColumn = dataset.slice(1).every((row) => {
+        const value = row[index];
+        const numericValue = parseFloat(
+          typeof value === "string"
+            ? value.replace(/[^0-9.-]+/g, "")
+            : value.toString()
+        );
+        return !isNaN(numericValue);
+      });
+
+      if (isNumericColumn) {
+        numericHeaders.push(header);
+      }
+    });
+
+    return numericHeaders;
+  }
+
+  useEffect(() => {
+    if (dataset.length > 1) {
+      const numericHeadersList = getNumericHeaders(dataset, headers);
+      setNumericHeaders(numericHeadersList);
+    }
+  }, [dataset, headers]);
+
+  useEffect(() => {
+    if (!isTableView && headers.length >= 2) {
+      setXAxis((prev) => prev || headers[0]);
+      setYAxis((prev) => prev || numericHeaders[0] || "");
+    }
+  }, [isTableView, headers, numericHeaders]);
+
+  useEffect(() => {
+    if (!isTableView && xAxis && yAxis) {
+      const xAxisIndex = headers.indexOf(xAxis);
+      const yAxisIndex = headers.indexOf(yAxis);
+
+      if (xAxisIndex === -1 || yAxisIndex === -1) {
+        setChartData(null);
+        return;
       }
 
-      return newIsTableView;
-    });
+      const dataRows = dataset.slice(1);
+
+      const labels = dataRows.map((row) => String(row[xAxisIndex]));
+      const dataValues = dataRows.map((row) => {
+        const value = row[yAxisIndex];
+        const numericValue = parseFloat(
+          typeof value === "string"
+            ? value.replace(/[^0-9.-]+/g, "")
+            : value.toString()
+        );
+        return numericValue;
+      });
+
+      if (dataValues.some((value) => isNaN(value))) {
+        setChartData(null);
+        return;
+      }
+
+      setChartData({
+        labels: labels,
+        datasets: [
+          {
+            label: `${yAxis} vs ${xAxis}`,
+            data: dataValues,
+            backgroundColor: "rgba(255, 0, 0, 0.6)", // Red color
+          },
+        ],
+      });
+    }
+  }, [isTableView, xAxis, yAxis, dataset, headers]);
+
+  const handleButtonClick = () => {
+    setIsTableView((prevIsTableView) => !prevIsTableView);
   };
 
   const handleXAxisChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -34,13 +110,37 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
     setYAxis(event.target.value);
   };
 
+  const chartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: {
+      duration: 200, // Set animation duration to 0.2 seconds
+    },
+    scales: {
+      x: {
+        title: {
+          display: true,
+          text: xAxis,
+        },
+      },
+      y: {
+        title: {
+          display: true,
+          text: yAxis,
+        },
+      },
+    },
+  };
+
   return (
     <div className="bar-graph">
       {isData ? (
         <>
-          <button onClick={handleButtonClick}>
-            {isTableView ? "See as Bar Chart" : "See as Table"}
-          </button>
+          <div className="view-toggle">
+            <button onClick={handleButtonClick}>
+              {isTableView ? "See as Bar Chart" : "See as Table"}
+            </button>
+          </div>
 
           {!isTableView && headers.length > 0 && (
             <div className="axis-selectors">
@@ -65,7 +165,7 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
                   value={yAxis}
                   onChange={handleYAxisChange}
                 >
-                  {headers.map((header, idx) => (
+                  {numericHeaders.map((header, idx) => (
                     <option key={`y-axis-${idx}`} value={header}>
                       {header}
                     </option>
@@ -96,11 +196,12 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
                 </tbody>
               </table>
             </div>
-          ) : (
-            <div>
-              {/* Placeholder for Bar Chart View */}
-              Bar Chart View
+          ) : chartData ? (
+            <div className="chart-container">
+              <Bar data={chartData} options={chartOptions} />
             </div>
+          ) : (
+            <div>No valid numeric data available for the selected axes.</div>
           )}
         </>
       ) : (
