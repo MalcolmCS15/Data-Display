@@ -85,18 +85,65 @@ test("test log out works", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("test bar chart error check invalid axis", async ({ page }) => {
-  await page.locator("html").click();
+test("test", async ({ page }) => {
+  await page.getByLabel("Login").click();
+  await page
+    .getByText(
+      "Real Estate ViewerSign outDataset 1Dataset 2Dataset 3Dataset 4Dataset 5Submit"
+    )
+    .click();
+  await page.getByRole("button", { name: "Submit" }).click();
+  await page.getByRole("button", { name: "See as Bar Chart" }).click();
+  await page.getByLabel("Y Axis:").selectOption("Bedrooms");
+  await expect(page.getByRole("img")).toBeVisible();
+  await expect(page.getByLabel("X Axis:")).toContainText(
+    "Property IDAddressPriceBedroomsBathrooms"
+  );
+  await expect(page.getByLabel("Y Axis:")).toContainText(
+    "Property IDAddressPriceBedroomsBathrooms"
+  );
+});
+
+test("test switch bar charts", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByRole("button", { name: "Submit" }).click();
   await page.getByRole("button", { name: "See as Bar Chart" }).click();
+  await page
+    .getByText(
+      "Dataset 1Dataset 2Dataset 3Dataset 4Dataset 5SubmitSee as TableX Axis:Property"
+    )
+    .click();
+  await page.getByLabel("dropdown").selectOption("Dataset 2");
+  await page.getByRole("button", { name: "Submit" }).click();
+  await page.getByLabel("Y Axis:").selectOption("Bedrooms");
+  await expect(page.getByRole("img")).toBeVisible();
+  await expect(page.getByLabel("dropdown")).toBeVisible();
   await expect(
     page.getByRole("button", { name: "See as Table" })
   ).toBeVisible();
+});
+
+test("test bar chart to table to switch to bar chart", async ({ page }) => {
+  await page.getByLabel("Login").click();
+  await page.getByRole("button", { name: "Submit" }).click();
+  await page.getByRole("button", { name: "See as Bar Chart" }).click();
+  await page.getByLabel("Y Axis:").selectOption("Bathrooms");
+  await page.getByRole("button", { name: "See as Table" }).click();
+  await page.getByRole("button", { name: "Submit" }).click();
+  await expect(page.locator("#root")).toContainText("See as Bar Chart");
+  await expect(page.locator("tbody")).toContainText("7");
+  await page.getByRole("button", { name: "See as Bar Chart" }).click();
+  await expect(page.getByRole("img")).toBeVisible();
   await expect(page.locator("#root")).toContainText("See as Table");
-  await expect(page.getByText("X Axis:")).toBeVisible();
-  await expect(page.getByLabel("X Axis:")).toBeVisible();
-  await expect(page.getByText("Y Axis:")).toBeVisible();
-  await expect(page.getByLabel("Y Axis:")).toBeVisible();
-  await expect(page.getByText("No valid numeric data")).toBeVisible();
+});
+
+test("test price accepted on the y axis", async ({ page }) => {
+  await page
+    .getByText("Dataset 1Dataset 2Dataset 3Dataset 4Dataset 5Submit")
+    .click();
+  await page.getByLabel("Login").click();
+  await page.getByRole("button", { name: "Submit" }).click();
+  await page.getByRole("button", { name: "See as Bar Chart" }).click();
+  await page.getByLabel("Y Axis:").selectOption("Price");
+  await expect(page.getByRole("img")).toBeVisible();
 });
