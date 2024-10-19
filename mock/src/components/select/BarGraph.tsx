@@ -112,11 +112,12 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
     setYAxis(event.target.value);
   };
 
+  // Modified chartOptions to disable tooltips
   const chartOptions = {
     responsive: true,
     maintainAspectRatio: false,
     animation: {
-      duration: .1, // Set animation duration to 0.2 seconds
+      duration: 0.1, // Keep your preferred animation duration
     },
     scales: {
       x: {
@@ -130,6 +131,11 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
           display: true,
           text: yAxis,
         },
+      },
+    },
+    plugins: {
+      tooltip: {
+        enabled: false, // Disable tooltips
       },
     },
   };
