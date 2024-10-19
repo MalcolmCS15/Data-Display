@@ -17,7 +17,16 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
 
   const headers = dataset.length > 0 ? dataset[0].map(String) : [];
 
-  // Function to get numeric headers
+  // Your provided parsePrice function
+  function parsePrice(value: string | number): number {
+    if (typeof value === "number") {
+      return value;
+    }
+    const cleanedValue = value.replace(/[$,]/g, ""); // Remove $ and commas
+    return Number(cleanedValue);
+  }
+
+  // Update getNumericHeaders to use parsePrice
   function getNumericHeaders(
     dataset: (string | number)[][],
     headers: string[]
@@ -27,11 +36,7 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
     headers.forEach((header, index) => {
       const isNumericColumn = dataset.slice(1).every((row) => {
         const value = row[index];
-        const numericValue = parseFloat(
-          typeof value === "string"
-            ? value.replace(/[^0-9.-]+/g, "")
-            : value.toString()
-        );
+        const numericValue = parsePrice(value);
         return !isNaN(numericValue);
       });
 
@@ -72,11 +77,7 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
       const labels = dataRows.map((row) => String(row[xAxisIndex]));
       const dataValues = dataRows.map((row) => {
         const value = row[yAxisIndex];
-        const numericValue = parseFloat(
-          typeof value === "string"
-            ? value.replace(/[^0-9.-]+/g, "")
-            : value.toString()
-        );
+        const numericValue = parsePrice(value);
         return numericValue;
       });
 
@@ -115,7 +116,7 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
     responsive: true,
     maintainAspectRatio: false,
     animation: {
-      duration: 200, // Set animation duration to 0.2 seconds
+      duration: .1, // Set animation duration to 0.2 seconds
     },
     scales: {
       x: {
