@@ -102,13 +102,7 @@ test("test can see as bar chart", async ({ page }) => {
   );
 });
 
-test("test", async ({ page }) => {
-  await page
-    .getByText(
-      "Real Estate ViewerSign outDataset 1Dataset 2Dataset 3Dataset 4Dataset"
-    )
-    .click();
-  await page.locator("body").press("Meta+r");
+test("test table bar chart table", async ({ page }) => {
   await page.getByLabel("Login").click();
   await page.getByRole("button", { name: "Submit" }).click();
   await page.getByRole("button", { name: "See as Bar Chart" }).click();
@@ -119,4 +113,74 @@ test("test", async ({ page }) => {
   await expect(page.locator("#root")).toContainText("See as Bar Chart");
   await expect(page.locator("tbody")).toContainText("123 Main St");
   await expect(page.getByText("See as Bar ChartProperty")).toBeVisible();
+});
+
+test("test rendering price on y axis", async ({ page }) => {
+  await page.getByLabel("Login").click();
+  await page.getByRole("button", { name: "Submit" }).click();
+  await page.getByRole("button", { name: "See as Bar Chart" }).click();
+  await page.getByLabel("X Axis:").selectOption("Price");
+  await page.getByLabel("Y Axis:").selectOption("Price");
+  await expect(page.getByLabel("Y Axis:")).toContainText(
+    "Property IDPriceBedroomsBathrooms"
+  );
+  await expect(page.getByRole("img")).toBeVisible();
+  await expect(page.locator("#root")).toContainText("See as Table");
+  await expect(page.getByLabel("X Axis:")).toContainText(
+    "Property IDAddressPriceBedroomsBathrooms"
+  );
+});
+
+test("test", async ({ page }) => {
+  await page.getByLabel("Login").click();
+  await page.getByRole("button", { name: "Submit" }).click();
+  await page.getByRole("button", { name: "See as Bar Chart" }).click();
+  await expect(page.getByRole("img")).toBeVisible();
+  await expect(page.getByLabel("dropdown")).toBeVisible();
+  await expect(page.getByLabel("dropdown")).toContainText(
+    "Dataset 1Dataset 2Dataset 3Dataset 4Dataset 5"
+  );
+  await page.getByLabel("dropdown").selectOption("Dataset 3");
+  await page.getByRole("button", { name: "Submit" }).click();
+  await expect(page.getByRole("img")).toBeVisible();
+  await page.getByLabel("Y Axis:").selectOption("Price");
+  await page.getByLabel("Sign Out").click();
+});
+
+test("mega test which includes selecting but not loading a dataset then switching to barchart", async ({
+  page,
+}) => {
+  await page.goto("http://localhost:8000/");
+  await page.getByLabel("Login").click();
+  await expect(
+    page.getByText("Dataset 1Dataset 2Dataset 3Dataset 4Dataset 5Submit")
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Submit" }).click();
+  await expect(page.getByText("See as Bar ChartProperty")).toBeVisible();
+  await expect(page.locator("#root")).toContainText("See as Bar Chart");
+  await expect(page.getByLabel("Sign Out")).toContainText("Sign out");
+  await expect(page.locator("tbody")).toContainText("123 Main St");
+  await page.getByLabel("dropdown").selectOption("Dataset 3");
+  await page.getByLabel("dropdown").selectOption("Dataset 4");
+  await page.getByRole("button", { name: "See as Bar Chart" }).click();
+  await expect(page.getByRole("img")).toBeVisible();
+  await page.getByRole("button", { name: "Submit" }).click();
+  await expect(page.getByRole("img")).toBeVisible();
+  await expect(page.getByLabel("Y Axis:")).toContainText(
+    "Property IDPriceBedroomsBathrooms"
+  );
+  await expect(page.getByLabel("X Axis:")).toContainText(
+    "Property IDAddressPriceBedroomsBathroomsNeighborhoodSchool District"
+  );
+  await page.getByLabel("X Axis:").selectOption("Bedrooms");
+  await page.getByLabel("X Axis:").selectOption("School District");
+  await page.getByLabel("X Axis:").selectOption("Bathrooms");
+  await page.getByLabel("X Axis:").selectOption("Address");
+  await page.getByLabel("Y Axis:").selectOption("Bedrooms");
+  await page.getByLabel("Y Axis:").selectOption("Property ID");
+  await page.getByLabel("dropdown").selectOption("Dataset 5");
+  await page.getByRole("button", { name: "Submit" }).click();
+  await page.getByLabel("Y Axis:").selectOption("HOA Fees / month");
+  await page.getByRole("button", { name: "Submit" }).click();
+  await page.getByLabel("Sign Out").click();
 });
