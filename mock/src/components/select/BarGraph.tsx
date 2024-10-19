@@ -8,6 +8,8 @@ interface BarGraphProps {
   dataset: (string | number)[][];
 }
 
+//function which sets up the bargraph
+//takes in a boolean and dataset which says if there is data, and if so what it is
 export function BarGraph({ isData, dataset }: BarGraphProps) {
   const [isTableView, setIsTableView] = useState<boolean>(true);
   const [xAxis, setXAxis] = useState<string>("");
