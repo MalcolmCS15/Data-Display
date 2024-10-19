@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Bar } from "react-chartjs-2";
 import "../../styles/main.css";
+import "chart.js/auto";
 
 interface BarGraphProps {
   isData: boolean;
@@ -12,30 +13,49 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
   const [xAxis, setXAxis] = useState<string>("");
   const [yAxis, setYAxis] = useState<string>("");
   const [chartData, setChartData] = useState<any>(null);
+  const [numericHeaders, setNumericHeaders] = useState<string[]>([]);
 
   const headers = dataset.length > 0 ? dataset[0].map(String) : [];
 
-  // Function to parse numeric values, including formatted ones like "$350,000", while ignoring non-numeric strings
-  function parsePrice(value: string | number): number | null {
-    if (typeof value === "number") {
-      return value; // Return numeric values as is
-    }
+  // Function to get numeric headers
+  function getNumericHeaders(
+    dataset: (string | number)[][],
+    headers: string[]
+  ): string[] {
+    const numericHeaders: string[] = [];
 
-    // Clean value by removing $ and commas
-    const cleanedValue = value.replace(/[$,]/g, "");
-    const isNumeric =
-      !isNaN(parseFloat(cleanedValue)) && isFinite(Number(cleanedValue));
+    headers.forEach((header, index) => {
+      const isNumericColumn = dataset.slice(1).every((row) => {
+        const value = row[index];
+        const numericValue = parseFloat(
+          typeof value === "string"
+            ? value.replace(/[^0-9.-]+/g, "")
+            : value.toString()
+        );
+        return !isNaN(numericValue);
+      });
 
-    // Return number if it's valid, otherwise null
-    return isNumeric ? parseFloat(cleanedValue) : null;
+      if (isNumericColumn) {
+        numericHeaders.push(header);
+      }
+    });
+
+    return numericHeaders;
   }
+
+  useEffect(() => {
+    if (dataset.length > 1) {
+      const numericHeadersList = getNumericHeaders(dataset, headers);
+      setNumericHeaders(numericHeadersList);
+    }
+  }, [dataset, headers]);
 
   useEffect(() => {
     if (!isTableView && headers.length >= 2) {
       setXAxis((prev) => prev || headers[0]);
-      setYAxis((prev) => prev || headers[1]);
+      setYAxis((prev) => prev || numericHeaders[0] || "");
     }
-  }, [isTableView, headers]);
+  }, [isTableView, headers, numericHeaders]);
 
   useEffect(() => {
     if (!isTableView && xAxis && yAxis) {
@@ -51,24 +71,26 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
 
       const labels = dataRows.map((row) => String(row[xAxisIndex]));
       const dataValues = dataRows.map((row) => {
-        const parsedValue = parsePrice(row[yAxisIndex]);
-
-        // Return NaN for non-numeric values (which will later be filtered out)
-        return parsedValue !== null ? parsedValue : NaN;
+        const value = row[yAxisIndex];
+        const numericValue = parseFloat(
+          typeof value === "string"
+            ? value.replace(/[^0-9.-]+/g, "")
+            : value.toString()
+        );
+        return numericValue;
       });
 
-      if (dataValues.every((value) => isNaN(value))) {
-        setChartData(null); // If all values are NaN, no valid data for the chart
+      if (dataValues.some((value) => isNaN(value))) {
+        setChartData(null);
         return;
       }
 
-      // Set chart data, filtering out NaN values
       setChartData({
         labels: labels,
         datasets: [
           {
             label: `${yAxis} vs ${xAxis}`,
-            data: dataValues.filter((value) => !isNaN(value)), // Remove NaN values from dataset
+            data: dataValues,
             backgroundColor: "rgba(255, 0, 0, 0.9)", // Red color
             hoverBackgroundColor: "rgba(255, 0, 0, 1)",
           },
@@ -93,7 +115,7 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
     responsive: true,
     maintainAspectRatio: false,
     animation: {
-      duration: 20, // Set animation duration to 0.2 seconds
+      duration: 200, // Set animation duration to 0.2 seconds
     },
     scales: {
       x: {
@@ -144,7 +166,7 @@ export function BarGraph({ isData, dataset }: BarGraphProps) {
                   value={yAxis}
                   onChange={handleYAxisChange}
                 >
-                  {headers.map((header, idx) => (
+                  {numericHeaders.map((header, idx) => (
                     <option key={`y-axis-${idx}`} value={header}>
                       {header}
                     </option>
